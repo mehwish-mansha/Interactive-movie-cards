@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inconsolata", "-apple-system", "BlinkMacSystemFont", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    cursor: url('./resources/cursor\ \(1\).png'), auto;
+}
+
+:root {
+    --primary-color: #6f1d1b;
+}
+
+body {
+    background: #e29578;
+}
+
+header {
+    display: flex;
+    padding: 2rem;
+    background: var(--primary-color);
+    color: white;
+    justify-content: space-around;
+    align-items: center;
+}
+
+header .icon {
+    font-size: 1.5rem;
+}
+
+header .icon:hover {
+    cursor: pointer;
+    color: #ffcccb;
+}
+
+#ratingFilter {
+    font-size: 1rem;
+    padding: 0.4rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 25px;
+    padding: 25px;
+}
+
+.movie-card {
+    width: 240px;
+    height: 430px;
+    perspective: 1000px;
+    color: #fff;
+    border-radius: 10px;
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    transform: translateY(-10px);
+    position: relative;
+    /* background: var(--primary-color); */
+}
+
+.movie-info {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    transform: 0.7s ease;
+    transform-style: preserve-3d;
+}
+
+.movie-card:hover .movie-info {
+    transform: rotateY(180deg);
+    transition: all 0.7s ease;
+}
+
+.card-front {
+    background: var(--primary-color);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(187, 29, 29, 0.425);
+}
+
+.card-front .title {
+    font-size: 24px;
+    position: absolute;
+    bottom: 10px;
+    color: #fff;
+    background: rgba(99, 32, 32, 0.6);
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+
+.card-back {
+    background: #1f1f1f;
+    color: #fff;
+    font-family: "Merriweather", serif;
+    transform: rotateY(180deg);
+    padding: 1rem;
+    text-align: center;
+}
+
+.description {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.rating {
+    font-size: 1.1rem;
+}
